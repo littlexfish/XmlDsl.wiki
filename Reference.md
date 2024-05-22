@@ -81,7 +81,7 @@ Format:
 }
 ```
 
-`<name>` Format: `[a-zA-Z_][a-zA-Z0-9_]*`
+`<name>` Format: `[a-zA-Z_][a-zA-Z0-9_]*`  
 `<spec:name>` Format: `[a-zA-Z_][a-zA-Z0-9_\-.:]*`
 
 ## Equality & Comparison
