@@ -1,5 +1,3 @@
-# XmlDsl Wiki
-
 Welcome to the XmlDsl wiki!
 
 ## Introduction
