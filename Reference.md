@@ -105,6 +105,17 @@ Format:
 !<boolean>
 ```
 
+The `in`, and `!in` operators are used to check if a value is present in a list, set or dict,
+or to check if a string contains a substring.
+
+Format:
+```
+<value> (in | !in) <list>
+<value> (in | !in) <set>
+<value> (in | !in) <dict>
+<substring> (in | !in) <string>
+```
+
 ## Arithmetic Operators
 
 The `+`, `-`, `*`, `/`, and `%` operators are used to perform arithmetic operations,
@@ -166,13 +177,6 @@ Format:
 <list> - <list>
 ```
 
-The `in` operator is used to check if a value is present in a list.
-
-Format:
-```
-<value> in <list>
-```
-
 ## Set Operations
 
 Set is unordered collection of unique values, so it does not support indexing.
@@ -200,13 +204,6 @@ The `-` operator is used to remove a key-value pair(s) from a dict.
 Format:
 ```
 <dict> - <key>
-```
-
-The `in` operator is used to check if a key is present in a dict.
-
-Format:
-```
-<key> in <dict>
 ```
 
 ## Range Operations
