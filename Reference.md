@@ -297,7 +297,7 @@ XmlDsl provides built-in functions for common operations.
 - `typeOf`: Returns the type of value. `typeOf(1)`
 - `toInt`: Converts a string, number or boolean to an integer. `toInt(5.235)`
 - `toString`: Converts a value to a string. `toString(1)`
-- `format`: Formats a string. `format("Hello, %s!", "world")`
+- `format`: Formats a string, using java formater, see [examples](https://www.geeksforgeeks.org/java-string-format-method-with-examples/). `format("Hello, %s!", "world")`
 - `toList`: Converts a value to a list. `toList(1)`
 - `toSet`: Converts a value to a set. `toSet([1, 2, 3])`
 - `floor`: Returns the largest integer less than or equal to a number. `floor(5.235)`
