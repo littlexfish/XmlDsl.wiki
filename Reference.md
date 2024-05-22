@@ -76,7 +76,13 @@ Format:
 <name> {
     <body>
 }
+`<spec:name>` {
+    <body>
+}
 ```
+
+`<name>` Format: `[a-zA-Z_][a-zA-Z0-9_]*`
+`<spec:name>` Format: `[a-zA-Z_][a-zA-Z0-9_\-.:]*`
 
 ## Equality & Comparison
 
