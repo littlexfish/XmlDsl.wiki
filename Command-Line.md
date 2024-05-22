@@ -1,4 +1,4 @@
-Usage: java -jar xml-dsl.jar \[options] <input-file>
+Usage: `java -jar XmlDsl.jar [options] <input-file>`
 
 Options:
 - `-h`, `--help`: Print this help message and exit
