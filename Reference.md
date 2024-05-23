@@ -244,6 +244,9 @@ Format:
 for <variable> in <list> {
     <body>
 }
+for <variable> in <dict> {
+    <body>
+}
 ```
 
 The `while` keyword is used to create a loop that continues as long as a condition is true.
