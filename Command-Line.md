@@ -3,7 +3,7 @@ Usage: `java -jar XmlDsl.jar [options] <input-file>`
 Options:
 - `-h`, `--help`: Print this help message and exit
 - `-v`, `--version`: Print the version information and exit
-- `-o <directory>`, `--output <directory>`: Specify the output directory for files (default is the input file's directory)
+- `-o <directory>`, `--output <directory>`: Specify the output directory for files (default is the first input file's directory)
 - `--`: Specify input from terminal or via pipeline
 - `++`: Specify output to terminal or via pipeline
 - `--pretty-print`: Output in pretty print format
