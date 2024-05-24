@@ -1,5 +1,13 @@
 This section contains the reference documentation for the XmlDsl tool.
 
+## Notes
+
+In format, `()`, `[]`, `{}`, and `<>` are actual characters.
+`(())` is represented a group, `[[]]` is represented a character list,
+`<<>>` is represented a placeholder.
+`|` (in a group) is represented a choice, 
+`?`, `*` and `+` (after group, character list and placeholder) is represented an optional, 0 or more and 1 or more, respectively.
+
 ## Variable Types
 
 XmlDsl contains 12 types
@@ -37,9 +45,17 @@ The value of a `var` variable can be changed after it is assigned.
 The `attr` keyword is used to declare an attribute.
 The value of a `attr` variable is similar to a `var` variable,
 but it is used to represent an attribute.  
+
 Format:
 ```
-(val | var | attr) <name>( = <expression>)?(, <name>( = <expression>)?)*
+(( val | var | attr )) << name >> (( = << expression >> ))? (( , << name >> (( = << expression >> ))? ))*
+```
+
+Example:
+```
+val a = 1
+var b = a + 2
+attr c = "hello"
 ```
 
 ## Variable Assignment
@@ -47,7 +63,12 @@ Format:
 Variables can be assigned using the `=` operator.  
 Format:
 ```
-<name> = <expression>
+<< name >> = << expression >>
+```
+
+Example:
+```
+b = 10
 ```
 
 ## Function Declarations
@@ -57,8 +78,15 @@ A function can have zero or more parameters and zero or one return values.
 
 Format:
 ```
-fun <name>(<parameters>) {
-    <body>
+fun << name >>(<< parameters >>) {
+    << body >>
+}
+```
+
+Example:
+```
+fun add(a, b) {
+    return a + b
 }
 ```
 
@@ -66,23 +94,38 @@ fun <name>(<parameters>) {
 
 Format:
 ```
-<name>(<arguments>)
+<< name >>(<< arguments >>)
+```
+
+Example:
+```
+add(1, 2)
 ```
 
 ## Element Declarations
 
 Format:
 ```
-<name> {
-    <body>
+<< name >> {
+    << body >>
 }
-`<spec:name>` {
-    <body>
+`<< spec:name >>` {
+    << body >>
 }
 ```
 
-`<name>` Format: `[a-zA-Z_][a-zA-Z0-9_]*`  
-`<spec:name>` Format: `[a-zA-Z_][a-zA-Z0-9_\-.:]*`
+`<< name >>` Format: `[[a-zA-Z_]][[a-zA-Z0-9_]]*`  
+`<< spec:name >>` Format: `[[a-zA-Z_]][[a-zA-Z0-9_\-.:]]*`
+
+Example:
+```
+ele {
+    attr a = 1
+}
+`spec:ele` {
+    attr a = 1
+}
+```
 
 ## Equality & Comparison
 
@@ -91,14 +134,28 @@ and the `!=` operator is used to check if two values are not equal.
 
 Format:
 ```
-<value> (== | !=) <value>
+<< value >> (( == | != )) << value >>
+```
+
+Example:
+```
+a == 1
+b != "str"
 ```
 
 The `<`, `>`, `<=`, and `>=` operators are used to compare two numbers.
 
 Format:
 ```
-<number> (< | > | <= | >=) <number>
+<< number >> (( < | > | <= | >= )) << number >>
+```
+
+Example:
+```
+1 > 2
+2 <= 5
+a < 0
+b >= a
 ```
 
 ## Logical Operators
@@ -107,8 +164,15 @@ The `&&`, `||`, and `!` operators are used to perform logical operations, such a
 
 Format:
 ```
-<boolean> (&& | ||) <boolean>
-!<boolean>
+<< boolean >> (( && | || )) << boolean >>
+!<< boolean >>
+```
+
+Example:
+```
+a && b
+c || d
+!e
 ```
 
 The `in`, and `!in` operators are used to check if a value is present in a list, set or dict,
@@ -116,10 +180,17 @@ or to check if a string contains a substring.
 
 Format:
 ```
-<value> (in | !in) <list>
-<value> (in | !in) <set>
-<value> (in | !in) <dict>
-<substring> (in | !in) <string>
+<< value >> (( in | !in )) << list >>
+<< value >> (( in | !in )) << set >>
+<< value >> (( in | !in )) << dict >>
+<< substring >> (( in | !in )) << string >>
+```
+
+Example:
+```
+a in <"a", 0, true>
+"a" in "asd"
+0 !in [1, 2, 3]
 ```
 
 ## Arithmetic Operators
@@ -129,14 +200,30 @@ such as addition, subtraction, multiplication, division, and modulus.
 
 Format:
 ```
-<number> (+ | - | * | / | %) <number>
+<< number >> (( + | - | * | / | % )) << number >>
+```
+
+Example:
+```
+1 + 1
+2 - 1
+3 * 2
+4 / 2
+5 % 2
 ```
 
 The `+=`, `-=`, `*=`, `/=`, and `%=` operators are used to perform arithmetic operations and assign the result to a variable.
 
 Format:
 ```
-<name> (+= | -= | *= | /= | %=) <number>
+<< name >> (( += | -= | *= | /= | %= )) << number >>
+```
+
+Example:
+```
+a += 1
+b -= 5
+c *= 3
 ```
 
 ## String Concatenation
@@ -145,12 +232,24 @@ The `+` operator is used to concatenate two strings.
 
 Format:
 ```
-<string> + <value>
+<< string >> + << value >>
+```
+
+Example:
+```
+"Hello, " + "world!"
+"Hello, " + a
 ```
 
 ## String Interpolation
 
 String interpolation is a way to embed expressions within a string literal.
+
+Format:
+```
+$<< name >>
+${<< expression >>}
+```
 
 Examples:
 ```
@@ -164,23 +263,41 @@ The `[]` operator is used to access elements in a list.
 
 Format:
 ```
-<list>[<index>]
+<< list >>[<< index >>]
+```
+
+Example:
+```
+[1, 2, 3][0]
+a[2]
 ```
 
 The `+` operator is used to concatenate a value or a list to another list.
 
 Format:
 ```
-<list> + <value>
-<list> + <list>
+<< list >> + << value >>
+<< list >> + << list >>
+```
+
+Example:
+```
+[1, 2] + 3
+[1, 2] + [3, 4]
 ```
 
 The `-` operator is used to remove an element(s) from a list.
 
 Format:
 ```
-<list> - <value>
-<list> - <list>
+<< list >> - << value >>
+<< list >> - << list >>
+```
+
+Example:
+```
+[1, 2, 3] - 2
+[1, 2, 3] - [2, 3]
 ```
 
 ## Set Operations
@@ -188,28 +305,52 @@ Format:
 Set is unordered collection of unique values, so it does not support indexing.
 The operations of list can be applied to set without indexing.
 
+Example:
+```
+<1, 2, 3> + 4
+<1, 2, 3> - 2
+<1, 2, 3> + <4, 5>
+<1, 2, 3> - <2, 3>
+```
+
 ## Dict Operations
 
 The `[]` operator is used to access values in a dict.
 
 Format:
 ```
-<dict>[<key>]
+<< dict >>[<< key >>]
+```
+
+Example:
+```
+{'a': 0, 'b': 5}['a']
 ```
 
 The `+` operator is used to add a key-value pair or another dict to a dict.
 
 Format:
 ```
-<dict> + <pair>
-<dict> + <dict>
+<< dict >> + << pair >>
+<< dict >> + << dict >>
+```
+
+Example:
+```
+{"a": 1} + pairOf("b", 2)
+{"a": 1} + {"b": 2}
 ```
 
 The `-` operator is used to remove a key-value pair(s) from a dict.
 
 Format:
 ```
-<dict> - <key>
+<< dict >> - << key >>
+```
+
+Example:
+```
+{"a": 1, "b": 2} - "a"
 ```
 
 ## Range Operations
@@ -218,7 +359,13 @@ The `..` operator is used to create a range of numbers.
 
 Format:
 ```
-<start-inclusive> .. <end-exclusive>
+<< start-inclusive >> .. << end-exclusive >>
+```
+
+Example:
+```
+0..5
+1..a
 ```
 
 ## Conditional Statements
@@ -227,11 +374,21 @@ The `if` and `else` keywords are used to create conditional statements.
 
 Format:
 ```
-if <condition> {
-    <body>
+if << condition >> {
+    << body >>
 } 
 else {
-    <body>
+    << body >>
+}
+```
+
+Example:
+```
+if a == 0 {
+    panic("Error!")
+}
+else {
+    print("Success!")
 }
 ```
 
@@ -241,11 +398,21 @@ The `for` keyword is used to create loop statements.
 
 Format:
 ```
-for <variable> in <list> {
-    <body>
+for << variable >> in << list >> {
+    << body >>
 }
-for <variable> in <dict> {
-    <body>
+for << variable >> in << dict >> {
+    << body >>
+}
+```
+
+Example:
+```
+for i in [1, 2, 3] {
+    print(i)
+}
+for p in {"a": 1, "b": 2, "c": 3} {
+    print("${p[0]}: ${p[1]}")
 }
 ```
 
@@ -253,8 +420,15 @@ The `while` keyword is used to create a loop that continues as long as a conditi
 
 Format:
 ```
-while <condition> {
-    <body>
+while << condition >> {
+    << body >>
+}
+```
+
+Example:
+```
+while a < 10 {
+    a += 1
 }
 ```
 
@@ -262,7 +436,7 @@ while <condition> {
 
 Comments can be added using the `//` characters, or by enclosing text in `/*` and `*/`.
 
-Format:
+Example:
 ```
 // This is a comment
 /* This is a
