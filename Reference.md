@@ -39,7 +39,7 @@ The value of a `attr` variable is similar to a `var` variable,
 but it is used to represent an attribute.  
 Format:
 ```
-(val | var | attr) <name> = <expression>
+(val | var | attr) <name>( = <expression>)?(, <name>( = <expression>)?)*
 ```
 
 ## Variable Assignment
