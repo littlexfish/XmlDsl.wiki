@@ -4,7 +4,7 @@ Options:
 - `-h`, `--help`: Print this help message and exit
 - `-v`, `--version`: Print the version information and exit
 - `-o <directory>`, `--output <directory>`: Specify the output directory for files (default is the first input file's directory)
-- `--`: Specify input from terminal or via pipeline
+- `--`: Specify input from terminal or via pipeline(***Temporary Disabled***)
 - `++`: Specify output to terminal or via pipeline
 - `--pretty-print`: Output in pretty print format
 - `--shorten-empty`: Use short form for empty elements
