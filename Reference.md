@@ -2,7 +2,7 @@ This section contains the reference documentation for the XmlDsl tool.
 
 ## Variable Types
 
-XmlDsl contains ? types
+XmlDsl contains 12 types
 
 - **Number**: A number is a numeric value. It can be an integer or a floating point number.
   Examples: `1`, `1.0`, `-1`, `-1.0`, `0xabc`, `0o765`, `0b101`, `10_000_000`
