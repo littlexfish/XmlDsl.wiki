@@ -17,17 +17,17 @@ Options:
 
 Examples:
 ```shell
-java -jar xml-dsl.jar -h
+java -jar XmlDsl.jar -h
 ```
 
 ```shell
-java -jar xml-dsl.jar --version
+java -jar XmlDsl.jar --version
 ```
 
 ```shell
-java -jar xml-dsl.jar -o ./output-dir --input-charset UTF-16 --output-charset UTF-16 --indent "  " input.xml
+java -jar XmlDsl.jar -o ./output-dir --input-charset UTF-16 --output-charset UTF-16 --indent "  " input.xml
 ```
 
 ```shell
-java -jar xml-dsl.jar -o ./output-dir --output-charset UTF-16 --mode html input.html
+java -jar XmlDsl.jar -o ./output-dir --output-charset UTF-16 --mode html input.html
 ```
