@@ -2,11 +2,7 @@ This section contains the reference documentation for the XmlDsl tool.
 
 ## Notes
 
-In format, `()`, `[]`, `{}`, and `<>` are actual characters.
-`(())` is represented a group, `[[]]` is represented a character list,
-`<<>>` is represented a placeholder.
-`|` (in a group) is represented a choice, 
-`?`, `*` and `+` (after group, character list and placeholder) is represented an optional, 0 or more and 1 or more, respectively.
+In format, using RegExp like syntax to express the syntax of the language.
 
 ## Variable Types
 
@@ -35,6 +31,18 @@ XmlDsl contains 12 types
 - **Pair**: A pair is a key-value pair.
   Example: `pairOf(1, true)`
 
+## Naming
+
+Names can contain letters, numbers, and underscores.
+Names must start with a letter or an underscore.
+Names can contain special characters if enclosed in backticks(`).
+
+Format:
+```regexp
+[a-zA-Z_][a-zA-Z0-9_]*
+`[a-zA-Z_][a-zA-Z0-9_\-.:]*`
+```
+
 ## Variable Declarations
 
 Variables can be declared using the `val`, `var` and `attr` keyword.  
@@ -47,8 +55,8 @@ The value of a `attr` variable is similar to a `var` variable,
 but it is used to represent an attribute.  
 
 Format:
-```
-(( val | var | attr )) << name >> (( = << expression >> ))? (( , << name >> (( = << expression >> ))? ))*
+```regexp
+(val|var|attr)\s+<< name >>\s*(=\s*<< expression >>)?(\s*,\s*<< name >>\s*(=\s*<< expression >>)?)*
 ```
 
 Example:
@@ -62,8 +70,8 @@ attr c = "hello"
 
 Variables can be assigned using the `=` operator.  
 Format:
-```
-<< name >> = << expression >>
+```regexp
+<< name >>\s*=\s*<< expression >>
 ```
 
 Example:
@@ -77,10 +85,13 @@ Functions can be declared using the `fun` keyword.
 A function can have zero or more parameters and zero or one return values.
 
 Format:
+```regexp
+fun\s*<< name >>\s*\(\s*<< parameters >>\s*\)\s*\{<< body >>}
 ```
-fun << name >>(<< parameters >>) {
-    << body >>
-}
+
+Parameters Format:
+```regexp
+<< name >>\s*(,\s*<< name >>\s*)*,?
 ```
 
 Example:
@@ -93,8 +104,13 @@ fun add(a, b) {
 ## Function Calls
 
 Format:
+```regexp
+<< name >>\(<< arguments >>\)
 ```
-<< name >>(<< arguments >>)
+
+Arguments Format:
+```regexp
+<< expression >>\s*(,\s*<< expression >>\s)*
 ```
 
 Example:
@@ -105,17 +121,9 @@ add(1, 2)
 ## Element Declarations
 
 Format:
+```regexp
+<< name >>\s*\{ << body >> }
 ```
-<< name >> {
-    << body >>
-}
-`<< spec:name >>` {
-    << body >>
-}
-```
-
-`<< name >>` Format: `[[a-zA-Z_]][[a-zA-Z0-9_]]*`  
-`<< spec:name >>` Format: `[[a-zA-Z_]][[a-zA-Z0-9_\-.:]]*`
 
 Example:
 ```
@@ -133,8 +141,8 @@ The `==` operator is used to check if two values are equal,
 and the `!=` operator is used to check if two values are not equal.
 
 Format:
-```
-<< value >> (( == | != )) << value >>
+```regexp
+<< expression >>\s*[!=]=\s*<< expression >>
 ```
 
 Example:
@@ -146,8 +154,8 @@ b != "str"
 The `<`, `>`, `<=`, and `>=` operators are used to compare two numbers.
 
 Format:
-```
-<< number >> (( < | > | <= | >= )) << number >>
+```regexp
+<< expression >>\s*[><]=?\s*<< expression >>
 ```
 
 Example:
@@ -163,9 +171,9 @@ b >= a
 The `&&`, `||`, and `!` operators are used to perform logical operations, such as AND, OR, and NOT.
 
 Format:
-```
-<< boolean >> (( && | || )) << boolean >>
-!<< boolean >>
+```regexp
+<< expression >>\s*[&|]{2}\s*<< expression >>
+!<< expression >>
 ```
 
 Example:
@@ -179,11 +187,8 @@ The `in`, and `!in` operators are used to check if a value is present in a list,
 or to check if a string contains a substring.
 
 Format:
-```
-<< value >> (( in | !in )) << list >>
-<< value >> (( in | !in )) << set >>
-<< value >> (( in | !in )) << dict >>
-<< substring >> (( in | !in )) << string >>
+```regexp
+<< expression >>\s*!?in\s*<< expression >>
 ```
 
 Example:
@@ -199,8 +204,8 @@ The `+`, `-`, `*`, `/`, and `%` operators are used to perform arithmetic operati
 such as addition, subtraction, multiplication, division, and modulus.
 
 Format:
-```
-<< number >> (( + | - | * | / | % )) << number >>
+```regexp
+<< expression >>\s*[+\-*/%]\s*<< expression >>
 ```
 
 Example:
@@ -215,8 +220,8 @@ Example:
 The `+=`, `-=`, `*=`, `/=`, and `%=` operators are used to perform arithmetic operations and assign the result to a variable.
 
 Format:
-```
-<< name >> (( += | -= | *= | /= | %= )) << number >>
+```regexp
+<< name >>\s*[+\-*/%]=\s*<< expression >>
 ```
 
 Example:
@@ -231,8 +236,8 @@ c *= 3
 The `+` operator is used to concatenate two strings.
 
 Format:
-```
-<< string >> + << value >>
+```regexp
+<< string >>\+<< expression >>
 ```
 
 Example:
@@ -246,9 +251,9 @@ Example:
 String interpolation is a way to embed expressions within a string literal.
 
 Format:
-```
-$<< name >>
-${<< expression >>}
+```regexp
+\$<< name >>
+\$\{<< expression >>}
 ```
 
 Examples:
@@ -262,8 +267,8 @@ Examples:
 The `[]` operator is used to access elements in a list.
 
 Format:
-```
-<< list >>[<< index >>]
+```regexp
+<< list >>\[<< expression >>]
 ```
 
 Example:
@@ -275,9 +280,8 @@ a[2]
 The `+` operator is used to concatenate a value or a list to another list.
 
 Format:
-```
-<< list >> + << value >>
-<< list >> + << list >>
+```regexp
+<< list >>\s*\+\s* << expression >>
 ```
 
 Example:
@@ -289,9 +293,8 @@ Example:
 The `-` operator is used to remove an element(s) from a list.
 
 Format:
-```
-<< list >> - << value >>
-<< list >> - << list >>
+```regexp
+<< list >>\s*-\s*<< expression >>
 ```
 
 Example:
@@ -318,8 +321,8 @@ Example:
 The `[]` operator is used to access values in a dict.
 
 Format:
-```
-<< dict >>[<< key >>]
+```regexp
+<< dict >>\[<< expression >>]
 ```
 
 Example:
@@ -330,9 +333,9 @@ Example:
 The `+` operator is used to add a key-value pair or another dict to a dict.
 
 Format:
-```
-<< dict >> + << pair >>
-<< dict >> + << dict >>
+```regexp
+<< dict >>\s*\+\s*<< pair >>
+<< dict >>\s*+\s*<< dict >>
 ```
 
 Example:
@@ -344,8 +347,8 @@ Example:
 The `-` operator is used to remove a key-value pair(s) from a dict.
 
 Format:
-```
-<< dict >> - << key >>
+```regexp
+<< dict >>\s*-\s*<< key >>
 ```
 
 Example:
@@ -358,8 +361,8 @@ Example:
 The `..` operator is used to create a range of numbers.
 
 Format:
-```
-<< start-inclusive >> .. << end-exclusive >>
+```regexp
+<< start-inclusive >>\s*..\s*<< end-exclusive >>
 ```
 
 Example:
@@ -373,13 +376,8 @@ Example:
 The `if` and `else` keywords are used to create conditional statements.
 
 Format:
-```
-if << condition >> {
-    << body >>
-} 
-else {
-    << body >>
-}
+```regexp
+if\s*<< condition >>\s*\{ << body >> }\s*else\s*\{ << body >> }
 ```
 
 Example:
@@ -397,13 +395,8 @@ else {
 The `for` keyword is used to create loop statements.
 
 Format:
-```
-for << variable >> in << list >> {
-    << body >>
-}
-for << variable >> in << dict >> {
-    << body >>
-}
+```regexp
+for\s*<< variable >>\s*in\s*<< expression >>\s*\{ << body >> }
 ```
 
 Example:
@@ -419,10 +412,8 @@ for p in {"a": 1, "b": 2, "c": 3} {
 The `while` keyword is used to create a loop that continues as long as a condition is true.
 
 Format:
-```
-while << condition >> {
-    << body >>
-}
+```regexp
+while\s*<< condition >>\s*\{ << body >> }
 ```
 
 Example:
