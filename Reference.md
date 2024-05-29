@@ -423,6 +423,37 @@ while a < 10 {
 }
 ```
 
+## import/export
+
+The `import` keyword can import variables from other file.
+
+Format:
+```regexp
+import\s*"<< file >>"
+```
+
+Example:
+```
+import "export.xd"
+```
+
+The `export` keyword can export the variable to other file.
+
+Format:
+```regexp
+export << variable-decl >>
+export << function-decl >>
+```
+
+**Note:** `export` only can be use on root scope
+
+```
+ele {
+    export val something = "something" // unavailable
+}
+export val something = "something" // acceptable
+```
+
 ## Comments
 
 Comments can be added using the `//` characters, or by enclosing text in `/*` and `*/`.
