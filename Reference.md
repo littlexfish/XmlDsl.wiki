@@ -423,7 +423,7 @@ while a < 10 {
 }
 ```
 
-## import/export
+## Import / Export
 
 The `import` keyword can import variables from other file.
 
