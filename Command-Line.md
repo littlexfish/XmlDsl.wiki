@@ -13,6 +13,9 @@ Options:
 - `--indent <string>`: Specify the string used for indentation (default is \\t)
 - `--mode <mode>`: Specify the output parsing mode (default is xml, can be xml or html)
 - `-e <key=value>`, `--env <key=value>`: Add a global environment variable
+- `P <path>`, `--path <path>`: Add import finding path
+- `--dump-tokens`: Dump tokens
+- `--dump-var`: Dump variables
 - `<input-file>`: The input file to be processed
 
 Examples:
